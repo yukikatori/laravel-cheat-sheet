@@ -63,4 +63,54 @@ class LoginTest extends TestCase
         $response->assertSessionHasErrors('email');
         $this->assertGuest();
     }
+
+    public function test_user_can_login_with_json_request(): void
+    {
+        $user = User::factory()->create([
+            'email' => 'email@example.com',
+            'password' => Hash::make('password'),
+        ]);
+
+        $response = $this->postJson('/login', [
+            'email' => $user->email,
+            'password' => 'password',
+        ]);
+
+        $response->assertOk();
+        $this->assertAuthenticatedAs($user);
+    }
+
+    public function test_login_returns_json_validation_errors_with_unregistered_email(): void
+    {
+        $user = User::factory()->create([
+            'email' => 'email@example.com',
+            'password' => Hash::make('password'),
+        ]);
+
+        $response = $this->postJson('/login', [
+            'email' => 'fail@example.com',
+            'password' => 'password',
+        ]);
+
+        $response->assertUnprocessable();
+        $response->assertJsonValidationErrors(['email']);
+        $this->assertGuest();
+    }
+
+    public function test_login_returns_json_validation_errors_with_incorrect_password(): void
+    {
+        $user = User::factory()->create([
+            'email' => 'email@example.com',
+            'password' => Hash::make('password'),
+        ]);
+
+        $response = $this->postJson('/login', [
+            'email' => 'email@example.com',
+            'password' => 'fail-password',
+        ]);
+
+        $response->assertUnprocessable();
+        $response->assertJsonValidationErrors(['email']);
+        $this->assertGuest();
+    }
 }

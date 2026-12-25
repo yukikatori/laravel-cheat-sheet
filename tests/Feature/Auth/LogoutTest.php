@@ -16,7 +16,17 @@ class LogoutTest extends TestCase
 
         $response = $this->actingAs($user)->post('/logout');
 
-        $response->assertRedirect('/');
+        $response->assertRedirect('/login');
+        $this->assertGuest();
+    }
+
+    public function test_user_can_logout_with_json_request(): void
+    {
+        $user = User::factory()->create();
+
+        $response = $this->actingAs($user)->postJson('/logout');
+
+        $response->assertNoContent();
         $this->assertGuest();
     }
 }
