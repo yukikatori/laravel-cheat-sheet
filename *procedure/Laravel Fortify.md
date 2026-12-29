@@ -153,3 +153,13 @@ return view('auth.reset-password', [
 メール上部の「Laravel」というアプリ名は、.env の APP_NAME で変更できます。
 
 ### lang/ja/passwords.php
+
+<?php
+
+return [
+    'reset' => 'パスワードを再設定しました。',
+    'sent' => 'パスワード再設定用のリンクをメールで送信しました。',
+    'throttled' => 'しばらく時間をおいてから、もう一度お試しください。',
+    'token' => '再設定リンクが無効、または有効期限が切れています。',
+    'user' => 'このメールアドレスに該当するユーザーが見つかりません。',
+];
